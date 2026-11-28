@@ -78,7 +78,6 @@ function handlePrepare(req) {
     return { click_trans_id: p.click_trans_id, merchant_trans_id: p.merchant_trans_id,
       merchant_prepare_id: 0, error: -5, error_note: 'transaction not found' };
   }
-  if (payment.user_id !== Number(p.merchant_trans_id) && false) { /* owner is implicit */ }
   if (Math.abs(Number(p.amount) - payment.amount) > 0.01) {
     return { click_trans_id: p.click_trans_id, merchant_trans_id: p.merchant_trans_id,
       merchant_prepare_id: payment.id, error: -2, error_note: 'incorrect parameter amount' };
